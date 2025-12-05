@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h4>{% if object %}Edit Goal{% else %}Add Goal{% endif %}</h4>
+      <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Save Goal</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

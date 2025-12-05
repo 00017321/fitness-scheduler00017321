@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Admin Dashboard</h2>
+  <div>
+    <a class="btn btn-primary" href="{% url 'gym:add_trainer' %}">Add Trainer</a>
+    <a class="btn btn-success" href="{% url 'gym:add_session' %}">Add Training</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>Trainers</h5>
+      <ul class="list-group mt-2">
+        {% for t in trainers %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ t.name }}
+            <a class="btn btn-sm btn-outline-light" href="{% url 'admin:gym_trainer_change' t.pk %}">Edit</a>
+          </li>
+        {% empty %}
+          <li class="list-group-item">No trainers.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>Workouts</h5>
+      <ul class="list-group mt-2">
+        {% for s in sessions %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ s.title }} — {{ s.schedule|date:"M d, Y H:i" }} {% if s.is_canceled %}<span class="badge badge-cancel">Canceled</span>{% endif %}
+            <a class="btn btn-sm btn-outline-light" href="{% url 'admin:gym_classsession_change' s.pk %}">Edit</a>
+          </li>
+        {% empty %}
+          <li class="list-group-item">No sessions.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
